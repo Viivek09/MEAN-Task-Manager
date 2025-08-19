@@ -1,0 +1,12 @@
+<div class="card" style="max-width:480px;margin:32px auto;">
+  <h2>Login</h2>
+  <form (ngSubmit)="submit()" [formGroup]="form">
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="you@example.com">
+    <label>Password</label>
+    <input type="password" formControlName="password" placeholder="••••••••">
+    <button class="btn primary" [disabled]="loading">Login</button>
+    <div *ngIf="error" style="color:#e53935;margin-top:8px;">{{ error }}</div>
+  </form>
+  <p>Don't have an account? <a routerLink="/signup">Signup</a></p>
+</div>

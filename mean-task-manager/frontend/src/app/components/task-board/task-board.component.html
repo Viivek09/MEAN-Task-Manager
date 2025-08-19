@@ -1,0 +1,68 @@
+<div class="card" style="margin:16px 0;">
+  <h2>Create Task</h2>
+  <form (ngSubmit)="editing ? saveEdit() : create()" [formGroup]="form">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div>
+        <label>Title</label>
+        <input type="text" formControlName="title" placeholder="Task title">
+      </div>
+      <div>
+        <label>Priority</label>
+        <select formControlName="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+    <label>Description</label>
+    <textarea rows="3" formControlName="description"></textarea>
+    <label>Due date</label>
+    <input type="date" formControlName="dueDate">
+    <button class="btn primary">{{ editing ? 'Save changes' : 'Add Task' }}</button>
+    <button *ngIf="editing" type="button" class="btn" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>
+
+<div class="columns">
+  <div class="column card">
+    <h3>To-Do</h3>
+    <div *ngFor="let t of todo" class="task">
+      <p><strong>{{ t.title }}</strong> <small>({{ t.priority }})</small></p>
+      <p>{{ t.description }}</p>
+      <p *ngIf="t.dueDate"><small>Due: {{ t.dueDate | date }}</small></p>
+      <div>
+        <button class="btn" (click)="setStatus(t, 'in-progress')">Start</button>
+        <button class="btn" (click)="startEdit(t)">Edit</button>
+        <button class="btn danger" (click)="remove(t)">Delete</button>
+      </div>
+    </div>
+  </div>
+  <div class="column card">
+    <h3>In-Progress</h3>
+    <div *ngFor="let t of inProgress" class="task">
+      <p><strong>{{ t.title }}</strong> <small>({{ t.priority }})</small></p>
+      <p>{{ t.description }}</p>
+      <p *ngIf="t.dueDate"><small>Due: {{ t.dueDate | date }}</small></p>
+      <div>
+        <button class="btn" (click)="setStatus(t, 'todo')">Back</button>
+        <button class="btn" (click)="setStatus(t, 'done')">Done</button>
+        <button class="btn" (click)="startEdit(t)">Edit</button>
+        <button class="btn danger" (click)="remove(t)">Delete</button>
+      </div>
+    </div>
+  </div>
+  <div class="column card">
+    <h3>Done</h3>
+    <div *ngFor="let t of done" class="task">
+      <p><strong>{{ t.title }}</strong> <small>({{ t.priority }})</small></p>
+      <p>{{ t.description }}</p>
+      <p *ngIf="t.dueDate"><small>Due: {{ t.dueDate | date }}</small></p>
+      <div>
+        <button class="btn" (click)="setStatus(t, 'in-progress')">Reopen</button>
+        <button class="btn" (click)="startEdit(t)">Edit</button>
+        <button class="btn danger" (click)="remove(t)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

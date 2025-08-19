@@ -1,0 +1,13 @@
+<nav>
+  <div>
+    <a routerLink="/board"><strong>Task Manager</strong></a>
+  </div>
+  <div *ngIf="auth.isLoggedIn; else guest">
+    <a routerLink="/profile">Profile</a>
+    <a href="#" (click)="auth.logout()">Logout</a>
+  </div>
+  <ng-template #guest>
+    <a routerLink="/login">Login</a>
+    <a routerLink="/signup">Signup</a>
+  </ng-template>
+</nav>
